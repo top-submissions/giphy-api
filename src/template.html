@@ -1,9 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Giphy GIF Fetcher</title>
   </head>
-  <body></body>
+  <body>
+    <div class="container">
+      <h1>Giphy GIF Fetcher</h1>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for GIFs (e.g., cats, dogs, funny)"
+        />
+        <button id="fetchBtn">Get New GIF</button>
+      </div>
+
+      <div class="error-message" id="errorMessage"></div>
+
+      <div class="image-container">
+        <img id="gifImage" src="#" alt="GIF will appear here" />
+      </div>
+    </div>
+  </body>
 </html>
