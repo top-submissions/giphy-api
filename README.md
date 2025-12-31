@@ -1,37 +1,30 @@
-# Template Webpack
+# Giphy GIF Fetcher
 
-[![Issues](https://img.shields.io/github/issues/top-submissions/template-webpack.svg)](https://github.com/top-submissions/template-webpack/issues)
-[![Pull Requests](https://img.shields.io/github/issues-pr/top-submissions/template-webpack.svg)](https://github.com/top-submissions/template-webpack/pulls)
-[![Last Commit](https://img.shields.io/github/last-commit/top-submissions/template-webpack.svg)](https://github.com/top-submissions/template-webpack/commits)
-[![Contributors](https://img.shields.io/github/contributors/top-submissions/template-webpack.svg)](https://github.com/top-submissions/template-webpack/graphs/contributors)
-[![Downloads](https://img.shields.io/github/downloads/top-submissions/template-webpack/total)](https://github.com/top-submissions/template-webpack/releases)
-
-A production-ready Webpack 5 template repository for modern web development projects. This template provides a complete, pre-configured setup with development and production environments, code quality tools (ESLint & Prettier), perfect for quickly starting new JavaScript projects.
+A web application that fetches and displays GIFs from the Giphy API. Built as part of The Odin Project's "Working with APIs" lesson.
 
 ## 🚀 Features
 
--
--
--
+- **Search Functionality**: Search for GIFs using any search term
+- **Fetch Button**: Get new GIFs without refreshing the page
+- **Error Handling**: Comprehensive error handling for network issues and invalid responses
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Modern UI**: Clean, gradient-based interface with smooth animations
 
 ## 📋 Prerequisites
 
-Before you begin, ensure you have the following installed:
+Before you begin, ensure you have:
 
 - **Node.js** (v14.0.0 or higher)
 - **npm** (v6.0.0 or higher)
-- A modern web browser
-- Git for version control
+- **Giphy API Key** - Get one free at [Giphy Developers](https://developers.giphy.com/)
 
-## 🔧 Quick Start
+## 🔧 Setup Instructions
 
-### 1. Use This Template
-
-Click the "Use this template" button at the top of the repository to create a new project, or clone it directly:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/top-submissions/template-webpack.git your-project-name
-cd your-project-name
+git clone https://github.com/YOUR_USERNAME/giphy-gif-fetcher.git
+cd giphy-gif-fetcher
 ```
 
 ### 2. Install Dependencies
@@ -40,49 +33,74 @@ cd your-project-name
 npm install
 ```
 
-### 3. Start Development Server
+### 3. Add Your Giphy API Key
+
+Open `src/modules/apiLogic.js` and replace `YOUR_GIPHY_API_KEY_HERE` with your actual Giphy API key:
+
+```javascript
+const API_KEY = 'your_actual_api_key_here';
+```
+
+**Important**: For production projects, never commit API keys to version control. Use environment variables instead.
+
+### 4. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-The application will open automatically at `http://localhost:8080`
+The application will open at `http://localhost:8080`
 
-### 4. Build for Production
+### 5. Build for Production
 
 ```bash
 npm run build
 ```
 
-Production-optimized files will be generated in the `dist/` directory.
+Production-optimized files will be in the `dist/` directory.
 
-## 🌐 Browser Support
+## 🎯 How It Works
 
-- Chrome (latest 2 versions)
-- Firefox (latest 2 versions)
-- Safari (latest 2 versions)
-- Edge (latest 2 versions)
+The application demonstrates key concepts from The Odin Project's API lesson:
 
-## 🚀 Deployment
+1. **Fetch API**: Uses modern `fetch()` to make HTTP requests
+2. **Promises**: Handles asynchronous operations with async/await
+3. **Error Handling**:
+   - Uses `.catch()` for network errors
+   - Manually checks `response.ok` for HTTP errors (404, 500, etc.)
+   - Validates API response data
+4. **DOM Manipulation**: Updates the page without refreshing
+
+## 🛠️ Available Scripts
+
+- `npm run dev` - Start development server with hot reload
+- `npm run build` - Create production build
+- `npm run lint` - Check code for errors
+- `npm run lint:fix` - Auto-fix linting issues
+- `npm run format` - Format code with Prettier
+- `npm run deploy` - Deploy to GitHub Pages
+
+## 🌐 Deployment
 
 ### GitHub Pages
 
-1. Build the project:
+1. Update repository URLs in `package.json`
+2. Run: `npm run deploy`
 
-   ```bash
-   npm run build
-   ```
+## 🔑 API Key Security Note
 
-2. Deploy the `dist/` folder to your hosting service
+**For Learning Projects**:
 
-For detailed deployment instructions, see the [Setup Guide](./docs/SETUP.md).
+- It's acceptable to use API keys in frontend code for free services like Giphy
+- Client-side keys are considered public knowledge
 
-### Other Platforms
+**For Production Projects**:
 
-The `dist/` folder contains all files needed for deployment:
+- Never expose paid or sensitive API keys in frontend code
+- Use environment variables and backend proxies
+- The Odin Project covers backend security in later lessons
 
-- **Netlify**: Drag and drop `dist/` folder
-- **Vercel**: Import repository or deploy `dist/`
-- **Custom Server**: Upload contents of `dist/`
+## 🙏 Acknowledgments
 
-Check the [commit history](https://github.com/top-submissions/template-webpack/commits) for recent changes.
+- [The Odin Project](https://www.theodinproject.com/) for the excellent curriculum
+- [Giphy](https://giphy.com/) for providing the free API
