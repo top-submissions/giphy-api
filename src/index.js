@@ -47,3 +47,19 @@ async function getNewGif() {
     fetchBtn.disabled = false;
   }
 }
+
+// Event listeners
+fetchBtn.addEventListener('click', getNewGif);
+
+// Allow Enter key to trigger search
+searchInput.addEventListener('keypress', e => {
+  if (e.key === 'Enter') {
+    getNewGif();
+  }
+});
+
+// Load initial GIF on page load with default search term
+window.addEventListener('DOMContentLoaded', () => {
+  searchInput.value = 'cats';
+  getNewGif();
+});
