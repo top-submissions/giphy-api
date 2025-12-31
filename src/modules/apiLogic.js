@@ -50,3 +50,27 @@ export async function fetchGif(searchTerm) {
     throw new Error(`Failed to fetch GIF: ${error.message}`);
   }
 }
+
+/**
+ * Displays error message to the user
+ * @param {HTMLElement} errorElement - The element to display error in
+ * @param {string} message - The error message
+ */
+export function displayError(errorElement, message) {
+  errorElement.textContent = message;
+  errorElement.style.display = 'block';
+
+  // Hide error after 5 seconds
+  setTimeout(() => {
+    errorElement.style.display = 'none';
+  }, 5000);
+}
+
+/**
+ * Clears any displayed error message
+ * @param {HTMLElement} errorElement - The element containing the error
+ */
+export function clearError(errorElement) {
+  errorElement.textContent = '';
+  errorElement.style.display = 'none';
+}
